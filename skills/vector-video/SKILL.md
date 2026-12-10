@@ -64,9 +64,11 @@ node <skill-dir>/scripts/scaffold.mjs <repo>/video     # copies template + npm i
   `<Product>Square`, `<Product>Vertical`, `<Product>Sheet`, `<Product>VerticalSheet`.
 - Size everything with `u` (from `useU()`): 1 u = 1 px at a 1080 px short side. Use `useLayout()` to
   switch rows to columns on `'tall'`.
-- Time inside a scene is local (frame 0 = scene start). Pass the scene length as `len` so `Scene` fades
-  out on time.
-- `npx tsc --noEmit -p .` must pass.
+- A scene is a component `({ len }) => <Scene len={len}>…</Scene>`; list them as
+  `const SCENES: SceneList = [[75, Hello], [150, Demo], …]` and `Timeline` passes each its `len`.
+  Time inside a scene is local (frame 0 = scene start).
+- `npx tsc --noEmit -p .` must pass. If the repo lints with Biome or ESLint, lint `video/` too and
+  exclude `video/node_modules` and `video/out` in its config.
 
 Kit (`kit.tsx`):
 

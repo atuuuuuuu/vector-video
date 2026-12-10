@@ -31,7 +31,15 @@ export function makeSheet(Film: ComponentType, frames: number) {
               overflow: 'hidden',
             }}
           >
-            <div style={{ width, height, transform: `scale(${s})`, transformOrigin: 'top left', position: 'relative' }}>
+            <div
+              style={{
+                width,
+                height,
+                transform: `scale(${s})`,
+                transformOrigin: 'top left',
+                position: 'relative',
+              }}
+            >
               <Freeze frame={f}>
                 <Film />
               </Freeze>

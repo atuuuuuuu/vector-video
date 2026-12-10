@@ -7,7 +7,13 @@
  * - Everything is sized with `u` (1 u = 1 px at a 1080 px short side), so one composition renders
  *   16:9, 1:1 and 9:16 without changes. Use `useLayout()` to stack instead of row on tall frames.
  */
-import { createContext, type CSSProperties, type ReactNode, useContext } from 'react'
+import {
+  type ComponentType,
+  type CSSProperties,
+  createContext,
+  type ReactNode,
+  useContext,
+} from 'react'
 import {
   AbsoluteFill,
   Easing,
@@ -97,9 +103,7 @@ export function Backdrop() {
   return (
     <AbsoluteFill
       style={{
-        background: t.bg2
-          ? `radial-gradient(120% 90% at 50% 40%, ${t.bg2} 0%, ${t.bg} 70%)`
-          : t.bg,
+        background: t.bg2 ? `radial-gradient(120% 90% at 50% 40%, ${t.bg2} 0%, ${t.bg} 70%)` : t.bg,
       }}
     />
   )
@@ -136,10 +140,11 @@ export function Scene({
 }
 
 /**
- * Run scenes back to back. Each entry is [length in frames, element]. `total(list)` gives the
- * composition length: `export const DURATION = total(SCENES)`.
+ * Run scenes back to back. Each entry is [length in frames, scene component]; the component gets
+ * its length as `len`. `total(list)` gives the composition length:
+ * `export const DURATION = total(SCENES)`.
  */
-export type SceneList = [number, ReactNode][]
+export type SceneList = [number, ComponentType<{ len: number }>][]
 export function total(list: SceneList) {
   return list.reduce((n, [len]) => n + len, 0)
 }
@@ -147,13 +152,13 @@ export function Timeline({ scenes }: { scenes: SceneList }) {
   let at = 0
   return (
     <>
-      {scenes.map(([len, el], i) => {
+      {scenes.map(([len, SceneComponent], i) => {
         const from = at
         at += len
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: scenes are a fixed list
           <Sequence key={i} from={from} durationInFrames={len}>
-            {el}
+            <SceneComponent len={len} />
           </Sequence>
         )
       })}

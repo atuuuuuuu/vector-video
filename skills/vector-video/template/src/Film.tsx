@@ -14,8 +14,8 @@ import {
   enter,
   Keycap,
   Pin,
-  type SceneList,
   Scene,
+  type SceneList,
   Sub,
   type Theme,
   ThemeProvider,
@@ -173,11 +173,11 @@ function End({ len }: { len: number }) {
 }
 
 const SCENES: SceneList = [
-  [75, <Hello len={75} />],
-  [150, <Demo len={150} />],
-  [90, <Stat len={90} />],
-  [100, <Facts len={100} />],
-  [105, <End len={105} />],
+  [75, Hello],
+  [150, Demo],
+  [90, Stat],
+  [100, Facts],
+  [105, End],
 ]
 export const DURATION = total(SCENES)
 
