@@ -1,0 +1,16 @@
+{
+  "name": "vector-video",
+  "description": "Minimal vector product videos with Remotion",
+  "owner": { "name": "atu", "url": "https://github.com/atuuuuuuu" },
+  "plugins": [
+    {
+      "name": "vector-video",
+      "description": "Make minimal, Apple-style vector product videos (intros, launch films, promos) for apps, sites and GitHub repos with Remotion, with a contact-sheet review loop.",
+      "author": { "name": "atu", "url": "https://github.com/atuuuuuuu" },
+      "homepage": "https://github.com/atuuuuuuu/vector-video",
+      "repository": "https://github.com/atuuuuuuu/vector-video",
+      "license": "MIT",
+      "source": "./"
+    }
+  ]
+}

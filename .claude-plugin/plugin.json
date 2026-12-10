@@ -1,0 +1,10 @@
+{
+  "name": "vector-video",
+  "version": "1.0.0",
+  "description": "Make minimal, Apple-style vector product videos (intros, launch films, promos) for apps, sites and GitHub repos with Remotion. Tested kit, 16:9 + 1:1 + 9:16 from one composition, and a contact-sheet review loop so Claude checks every frame before rendering.",
+  "author": { "name": "atu", "url": "https://github.com/atuuuuuuu" },
+  "license": "MIT",
+  "homepage": "https://github.com/atuuuuuuu/vector-video",
+  "repository": "https://github.com/atuuuuuuu/vector-video",
+  "keywords": ["video", "remotion", "promo", "launch", "motion-graphics", "marketing", "readme"]
+}
